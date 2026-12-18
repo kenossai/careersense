@@ -1,0 +1,357 @@
+/*
+ * Black Men Connect: small overrides on top of the Aasha theme.
+ * Only for things the theme download could not provide on its own.
+ */
+
+/* Icon font: the theme's pseudo-elements ask for "Font Awesome 7 Free", which was not in the
+   download, so the same family name is mapped onto the free Font Awesome files on the CDN. */
+@font-face {
+    font-family: "Font Awesome 7 Free";
+    font-style: normal;
+    font-weight: 900;
+    font-display: swap;
+    src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-solid-900.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: "Font Awesome 7 Free";
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/webfonts/fa-regular-400.woff2") format("woff2");
+}
+
+/* Backgrounds: the hero, page-header and dark-section images were not in the download,
+   so the theme's own brand colours are used instead of a mismatched photo. */
+.dark-section {
+    background-image: none;
+}
+
+.hero,
+.page-header {
+    background-color: var(--primary-color);
+    background-image:
+        radial-gradient(circle at 88% 18%, rgba(250, 212, 89, 0.20), transparent 42%),
+        radial-gradient(circle at 8% 100%, rgba(250, 212, 89, 0.10), transparent 38%),
+        linear-gradient(135deg, #03352c 0%, #04473b 100%);
+}
+
+.hero::before,
+.page-header::before {
+    display: none;
+}
+
+/* Hero: three call-to-action buttons side by side. */
+.hero-body-btn {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.hero-sub-heading {
+    padding: 8px 22px;
+}
+
+/* Icons placed in the theme's round icon boxes. */
+.how-work-item-header .icon-box i,
+.about-body-item .icon-box i,
+.why-choose-item .icon-box i {
+    position: relative;
+    z-index: 1;
+    font-size: 30px;
+    line-height: 1;
+    color: var(--primary-color);
+}
+
+.about-body-item .icon-box i,
+.why-choose-item .icon-box i {
+    font-size: 24px;
+}
+
+/* Numbered cards with shorter copy. */
+.bm-compact .how-work-item {
+    min-height: 330px;
+}
+
+.bm-compact .how-work-item-number h2 {
+    font-size: 120px;
+}
+
+.bm-compact .how-work-item-content h3 {
+    font-size: 19px;
+}
+
+.bm-compact .how-work-item-content ul {
+    list-style: none;
+    margin: 15px 0 0;
+    padding: 15px 0 0;
+    border-top: 1px solid var(--divider-color);
+    text-align: left;
+}
+
+/* Check lists. */
+.bm-list {
+    list-style: none;
+    margin: 0 0 30px;
+    padding: 0;
+}
+
+.bm-list li {
+    position: relative;
+    padding-left: 30px;
+    margin-bottom: 12px;
+    color: var(--text-color);
+}
+
+.bm-list li:last-child {
+    margin-bottom: 0;
+}
+
+.bm-list li::before {
+    content: "\f00c";
+    font-family: "Font Awesome 7 Free";
+    font-weight: 900;
+    position: absolute;
+    left: 0;
+    top: 1px;
+    font-size: 15px;
+    color: var(--primary-color);
+}
+
+.dark-section .bm-list li,
+.dark-section .bm-list li::before {
+    color: var(--white-color);
+}
+
+.bm-list.bm-list-columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 30px;
+}
+
+/* Image + copy rows (programs, opportunity exchange, get involved). */
+.bm-row-image {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bm-row-image img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+}
+
+.bm-row + .bm-row {
+    margin-top: 100px;
+}
+
+.bm-row-label {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--primary-color);
+    background: var(--accent-color);
+    border-radius: 100px;
+    padding: 4px 16px;
+    margin-bottom: 15px;
+}
+
+/* Callout and quote blocks. */
+.bm-quote {
+    background: var(--secondary-color);
+    border-left: 5px solid var(--accent-color);
+    border-radius: 0 20px 20px 0;
+    padding: 30px 35px;
+    margin: 30px 0 0;
+}
+
+.bm-quote p {
+    font-size: 20px;
+    line-height: 1.5em;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 0;
+}
+
+.dark-section .bm-quote {
+    background: var(--dark-divider-color);
+}
+
+.dark-section .bm-quote p {
+    color: var(--white-color);
+}
+
+/* Plain information cards. */
+.bm-card {
+    background: var(--secondary-color);
+    border-radius: 20px;
+    padding: 35px;
+    height: calc(100% - 30px);
+    margin-bottom: 30px;
+}
+
+.bm-card h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.bm-card p {
+    margin: 0;
+}
+
+.bm-card .bm-list {
+    margin-top: 15px;
+    margin-bottom: 0;
+}
+
+.bm-card-icon {
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--accent-color);
+    color: var(--primary-color);
+    font-size: 26px;
+    margin-bottom: 22px;
+}
+
+.dark-section .bm-card {
+    background: var(--dark-divider-color);
+}
+
+.dark-section .bm-card h3,
+.dark-section .bm-card p {
+    color: var(--white-color);
+}
+
+/* Team. */
+.bm-portrait {
+    aspect-ratio: 4 / 5;
+    border-radius: 20px;
+    background: linear-gradient(135deg, var(--primary-color), #04473b);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 72px;
+    font-weight: 700;
+    color: var(--accent-color);
+    overflow: hidden;
+}
+
+.bm-portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Contact form. */
+.bm-alert {
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    background: #e8f5ee;
+    color: #0b5b3b;
+}
+
+.bm-field-error {
+    display: block;
+    margin-top: 6px;
+    font-size: 14px;
+    color: #b3261e;
+}
+
+.bm-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.contact-form select.form-control {
+    height: auto;
+}
+
+@media only screen and (max-width: 767px) {
+    .bm-row + .bm-row {
+        margin-top: 60px;
+    }
+
+    .bm-list.bm-list-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Closing call-to-action band. */
+.bm-cta {
+    padding: 100px 0;
+}
+
+.bm-cta .section-title {
+    max-width: 780px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.bm-cta .btn-default:not(.btn-highlighted) {
+    background: transparent;
+    border: 1px solid var(--white-color);
+}
+
+.bm-section {
+    padding: 100px 0;
+}
+
+.bm-section-tight {
+    padding: 0 0 100px;
+}
+
+@media only screen and (max-width: 991px) {
+    .bm-cta,
+    .bm-section {
+        padding: 60px 0;
+    }
+
+    .bm-section-tight {
+        padding: 0 0 60px;
+    }
+}
+
+/* Program cards sit on bright photos, so the caption panel gets a darker tint for readable text. */
+.program-item-content {
+    background-color: rgba(3, 53, 44, 0.68);
+}
+
+.bm-section + .our-program {
+    padding-top: 0;
+}
+
+.bm-compact {
+    margin-bottom: -40px;
+}
+
+/* Anchored sections stay clear of the sticky header. */
+[id].bm-row,
+[id].bm-card,
+section[id],
+div[id].bm-anchor {
+    scroll-margin-top: 120px;
+}
+
+/* Form fields need a visible edge on the light page background. */
+.contact-form form .form-control {
+    background-color: var(--white-color);
+    border: 1px solid var(--divider-color);
+    border-radius: 10px;
+    padding: 14px 20px;
+}
+
+.contact-form form .form-control:focus {
+    border-color: var(--primary-color);
+    box-shadow: none;
+}

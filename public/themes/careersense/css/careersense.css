@@ -1,0 +1,430 @@
+/*
+ * Career Sense overrides for the Bixoo theme.
+ * Kept deliberately small: only what the theme cannot do with its own classes.
+ */
+
+/* Icon fonts: the theme ships Font Awesome Pro markup; we load Font Awesome Free,
+   so render "regular" icons (e.g. the mobile menu expander) with the free solid set. */
+.far,
+.fa-regular {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+}
+
+/* Font Awesome icons placed in the theme's image icon boxes. */
+.cs-fa-icon {
+    font-size: 32px;
+    color: var(--theme);
+    vertical-align: middle;
+}
+
+.icon-feature-box-items-style-3 .icon .cs-fa-icon,
+.cs-icon-badge .cs-fa-icon,
+.cs-icon-badge i {
+    color: var(--white);
+}
+
+.cs-icon-badge {
+    width: 64px;
+    height: 64px;
+    line-height: 64px;
+    border-radius: 6px;
+    background-color: var(--theme);
+    color: var(--white);
+    font-size: 26px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Logo sizing (our SVG is wider than the theme's). */
+.header-1 .logo img,
+.offcanvas__logo img,
+.footer-widget-items .widget-head img {
+    max-width: 210px;
+    height: auto;
+}
+
+/* Breadcrumb intro line. */
+.breadcrumb-wrapper .breadcrumb-intro {
+    color: var(--white);
+    max-width: 680px;
+    margin: 20px auto 0;
+    font-size: 18px;
+}
+
+/* Feature rows (image beside content + check list). */
+.cs-feature-row + .cs-feature-row {
+    margin-top: 120px;
+}
+
+.cs-feature-row .choose-us-left-content {
+    max-width: none;
+}
+
+.cs-feature-row .list-items {
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.cs-feature-row .list-items ul {
+    flex: 1 1 0;
+}
+
+.cs-list-label {
+    font-size: 18px;
+    margin-top: 30px;
+    margin-bottom: -10px;
+}
+
+.list-items ul li {
+    display: flex;
+    align-items: flex-start;
+}
+
+.list-items ul li img {
+    margin-top: 6px;
+    flex-shrink: 0;
+}
+
+@media (min-width: 1200px) {
+    .cs-feature-row .choose-us-right-thumb {
+        height: 560px;
+    }
+
+    .cs-feature-row.is-reversed .choose-us-right-thumb .choose-skill-content {
+        right: auto;
+        left: -20px;
+    }
+}
+
+@media (max-width: 991px) {
+    .cs-feature-row + .cs-feature-row {
+        margin-top: 80px;
+    }
+}
+
+/* Call to action with several buttons. */
+.cs-cta-text {
+    color: var(--white);
+    margin-top: 20px;
+    max-width: 720px;
+}
+
+.cs-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: flex-end;
+}
+
+@media (max-width: 1199px) {
+    .cs-cta-text {
+        text-align: center;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .cs-cta-actions {
+        justify-content: center;
+    }
+}
+
+/* Contact form selects (nice-select) matched to the theme inputs. */
+.contact-middle-items .contact-form-box .form-clt .nice-select {
+    width: 100%;
+    height: auto;
+    line-height: 1;
+    padding: 20px 25px;
+    border-radius: 5px;
+    border: 1px solid rgba(88, 109, 145, 0.15);
+    color: var(--text);
+    font-family: inherit;
+    float: none;
+}
+
+.contact-middle-items .contact-form-box .form-clt .nice-select .list {
+    width: 100%;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+.contact-middle-items .contact-form-box .form-clt label {
+    display: block;
+    font-weight: 600;
+    color: var(--header);
+    margin-bottom: 8px;
+}
+
+.contact-middle-items .contact-form-box .form-clt .cs-field-error {
+    color: #c0392b;
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.cs-honeypot {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+/* Leadership monogram (used until director photos are supplied). */
+.cs-monogram {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    max-width: 420px;
+    border-radius: 12px;
+    background: linear-gradient(145deg, var(--theme) 0%, var(--header) 100%);
+    color: var(--white);
+    font-family: "Mona Sans", sans-serif;
+    font-size: 120px;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+/* Icon feature cards: keep the icon square when the text is long. */
+.icon-feature-box-items-style-3 .icon {
+    flex-shrink: 0;
+}
+
+/* Paragraph beside a section title. */
+.cs-title-aside {
+    max-width: 520px;
+}
+
+/* Numbered cards (objectives, approach): room for the large number. */
+.cs-numbered-card {
+    padding-bottom: 90px;
+}
+
+@media (max-width: 1600px) {
+    .cs-numbered-card {
+        padding-bottom: 80px;
+    }
+}
+
+/* Values: badge stays visible on the theme's teal hover state. */
+.service-right-box-items-style-3 .service-box:hover .cs-icon-badge {
+    background-color: var(--white);
+}
+
+.service-right-box-items-style-3 .service-box:hover .cs-icon-badge i {
+    color: var(--theme);
+}
+
+/* Jump links to sections on long pages. */
+.cs-chip {
+    display: inline-block;
+    padding: 8px 18px;
+    border-radius: 50px;
+    border: 1px solid var(--border);
+    color: var(--header);
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s ease-in-out;
+}
+
+.cs-chip:hover {
+    background-color: var(--theme);
+    border-color: var(--theme);
+    color: var(--white);
+}
+
+/* Offset in-page anchors for the sticky header. */
+[id] {
+    scroll-margin-top: 120px;
+}
+
+/* Program cards (theme pricing cards): compact by default, topics drop down on hover / tap. */
+.cs-program-card {
+    display: flex;
+    flex-direction: column;
+    height: calc(100% - 30px);
+}
+
+.cs-program-card .pricing-content {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.cs-program-card .pricing-content p {
+    margin-bottom: 0;
+}
+
+.cs-program-toggle {
+    margin-top: auto;
+    padding-top: 20px;
+    background: none;
+    border: 0;
+    color: var(--theme);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.cs-program-toggle i {
+    transition: transform 0.3s ease-in-out;
+}
+
+.cs-program-card.is-open .cs-program-toggle i,
+.cs-program-card:focus-within .cs-program-toggle i {
+    transform: rotate(180deg);
+}
+
+.cs-program-panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% - 35px);
+    padding: 0 35px 35px;
+    background: var(--white);
+    border: 2px solid var(--theme);
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 24px 36px rgba(2, 36, 35, 0.18);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out, visibility 0.3s;
+}
+
+.cs-program-card.is-open,
+.cs-program-card:focus-within {
+    z-index: 120;
+}
+
+.cs-program-card.is-open::before,
+.cs-program-card:focus-within::before {
+    border-color: var(--theme);
+}
+
+.cs-program-card.is-open .cs-program-panel,
+.cs-program-card:focus-within .cs-program-panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+@media (hover: hover) {
+    .cs-program-card:hover {
+        z-index: 120;
+    }
+
+    .cs-program-card:hover .cs-program-panel {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+    }
+
+    .cs-program-card:hover .cs-program-toggle i {
+        transform: rotate(180deg);
+    }
+}
+
+.cs-program-panel ul {
+    margin-top: 10px;
+}
+
+.cs-program-panel li {
+    display: flex;
+    align-items: flex-start;
+}
+
+.cs-program-panel li:not(:last-child) {
+    margin-bottom: 12px;
+}
+
+.cs-program-panel li img {
+    margin: 6px 6px 0 0;
+    flex-shrink: 0;
+}
+
+.cs-program-panel .pricing-theme-btn {
+    min-width: 0;
+    padding-right: 60px;
+}
+
+.cs-topics-label {
+    font-size: 16px;
+    margin-top: 5px;
+}
+
+.icon-feature-box-items-style-3 .content .cs-outcome-title {
+    font-size: 19px;
+    line-height: 1.4;
+    margin-bottom: 0;
+}
+
+/* Contact form: the theme capitalizes input text, which misrepresents emails and messages. */
+.contact-middle-items .contact-form-box .form-clt input,
+.contact-middle-items .contact-form-box .form-clt textarea {
+    text-transform: none;
+}
+
+.cs-contact-thumb {
+    min-height: 520px;
+}
+
+/* Highlight boxes: our icon badge provides the spacing the theme's top margin did. */
+.choose-us-right-thumb .choose-skill-content .cs-icon-badge + h4 {
+    margin-top: 0;
+}
+
+/* Check lists: top-align uneven columns. */
+.about-right-content-style-3 .list-items {
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.contact-middle-items .contact-form-box .form-clt .nice-select {
+    line-height: 20px;
+}
+
+/* Four program cards per row on wide screens: tighter padding so text and the dropdown fit. */
+@media (min-width: 1400px) {
+    .cs-program-card {
+        padding-left: 22px;
+        padding-right: 22px;
+    }
+
+    .cs-program-card .pricing-head {
+        max-width: 190px;
+        padding: 18px 22px;
+    }
+
+    .cs-program-card .pricing-head h2 {
+        font-size: 42px;
+    }
+
+    .cs-program-panel {
+        padding: 0 22px 28px;
+    }
+
+    .cs-program-card .pricing-content h3 {
+        font-size: 22px;
+    }
+}
+
+/* Program buttons: long labels wrap instead of clipping; arrow stays vertically centred. */
+.cs-program-panel .pricing-theme-btn {
+    padding: 12px 62px 12px 22px;
+    line-height: 1.3;
+    font-size: 15px;
+    min-height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cs-program-panel .pricing-theme-btn i {
+    top: 50%;
+    margin-top: -23px;
+}
