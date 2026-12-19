@@ -23,7 +23,7 @@
         <meta property="og:description" content="{{ $description }}">
         <meta property="og:type" content="website">
 
-        <link rel="shortcut icon" href="{{ $theme('img/favicon.svg') }}">
+        <link rel="shortcut icon" type="image/png" href="{{ $theme('img/favicon.png') }}">
         <link rel="stylesheet" href="{{ $theme('css/bootstrap.min.css') }}">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
         <link rel="stylesheet" href="{{ $theme('css/animate.css') }}">

@@ -18,7 +18,7 @@
         <div class="mega-menu-wrapper">
             <div class="header-main">
                 <a href="{{ route('careersense.home') }}" class="logo">
-                    <img src="{{ asset('themes/careersense/img/careersense/logo-white.svg') }}" alt="{{ config('careersense.name') }}">
+                    <img src="{{ asset('themes/careersense/img/careersense/logo-white.png') }}" alt="{{ config('careersense.name') }}">
                 </a>
                 <div class="header-right d-flex justify-content-end align-items-center">
                     <div class="mean__menu-wrapper">

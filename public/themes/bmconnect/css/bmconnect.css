@@ -3,6 +3,11 @@
  * Only for things the theme download could not provide on its own.
  */
 
+.navbar-brand img {
+    width: 168px;
+    height: auto;
+}
+
 /* Icon font: the theme's pseudo-elements ask for "Font Awesome 7 Free", which was not in the
    download, so the same family name is mapped onto the free Font Awesome files on the CDN. */
 @font-face {

@@ -10,7 +10,7 @@
             <div class="col-xl-4">
                 <div class="about-footer">
                     <div class="footer-logo">
-                        <img src="{{ asset('themes/bmconnect/images/bmconnect/logo-light.svg') }}" alt="{{ config('bmconnect.name') }}" width="168" height="40">
+                        <img src="{{ asset('themes/bmconnect/images/bmconnect/logo.png') }}" alt="{{ config('bmconnect.name') }}">
                     </div>
                     <div class="about-footer-content">
                         <p>{{ config('bmconnect.tagline') }} A community where Black men connect, grow, and build lasting impact together.</p>

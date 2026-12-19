@@ -51,7 +51,7 @@
                     <div class="footer-widget-items">
                         <div class="widget-head">
                             <a href="{{ route('careersense.home') }}">
-                                <img src="{{ asset('themes/careersense/img/careersense/logo-white.svg') }}" alt="{{ config('careersense.name') }}">
+                                <img src="{{ asset('themes/careersense/img/careersense/logo-white.png') }}" alt="{{ config('careersense.name') }}">
                             </a>
                         </div>
                         <div class="footer-content">

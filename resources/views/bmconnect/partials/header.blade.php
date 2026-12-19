@@ -1,5 +1,5 @@
 @php
-    $logo = asset('themes/bmconnect/images/bmconnect/logo-light.svg');
+    $logo = asset('themes/bmconnect/images/bmconnect/logo.png');
 @endphp
 
 <header class="main-header">
@@ -7,7 +7,7 @@
         <nav class="navbar navbar-expand-lg">
             <div class="container">
                 <a class="navbar-brand" href="{{ route('bmconnect.home') }}">
-                    <img src="{{ $logo }}" alt="{{ config('bmconnect.name') }}" width="168" height="40">
+                    <img src="{{ $logo }}" alt="{{ config('bmconnect.name') }}">
                 </a>
 
                 <div class="collapse navbar-collapse main-menu">

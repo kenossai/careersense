@@ -36,7 +36,7 @@
     margin-bottom: 20px;
 }
 
-/* Logo sizing (our SVG is wider than the theme's). */
+/* Logo sizing for the supplied PNG brand marks. */
 .header-1 .logo img,
 .offcanvas__logo img,
 .footer-widget-items .widget-head img {
