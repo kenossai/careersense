@@ -36,9 +36,9 @@
 .page-header {
     background-color: var(--primary-color);
     background-image:
-        radial-gradient(circle at 88% 18%, rgba(250, 212, 89, 0.20), transparent 42%),
-        radial-gradient(circle at 8% 100%, rgba(250, 212, 89, 0.10), transparent 38%),
-        linear-gradient(135deg, #03352c 0%, #04473b 100%);
+        radial-gradient(circle at 88% 18%, rgba(245, 194, 107, 0.20), transparent 42%),
+        radial-gradient(circle at 8% 100%, rgba(245, 194, 107, 0.10), transparent 38%),
+        linear-gradient(135deg, #2e3349 0%, #3b4262 100%);
 }
 
 .hero::before,
@@ -238,7 +238,7 @@
 .bm-portrait {
     aspect-ratio: 4 / 5;
     border-radius: 20px;
-    background: linear-gradient(135deg, var(--primary-color), #04473b);
+    background: linear-gradient(135deg, var(--primary-color), #3b4262);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -252,6 +252,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center top;
 }
 
 /* Contact form. */
@@ -329,7 +330,7 @@
 
 /* Program cards sit on bright photos, so the caption panel gets a darker tint for readable text. */
 .program-item-content {
-    background-color: rgba(3, 53, 44, 0.68);
+    background-color: rgba(46, 51, 73, 0.68);
 }
 
 .bm-section + .our-program {
@@ -359,4 +360,13 @@ div[id].bm-anchor {
 .contact-form form .form-control:focus {
     border-color: var(--primary-color);
     box-shadow: none;
+}
+
+/* Leadership bios: several paragraphs per leader. */
+.about-us-content .bm-lead {
+    color: var(--primary-color);
+}
+
+.about-us-content > p + p {
+    margin-top: 16px;
 }

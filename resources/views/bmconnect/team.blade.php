@@ -1,21 +1,49 @@
 @php
-    $initials = fn (string $name): string => collect(explode(' ', $name))->map(fn (string $part) => mb_substr($part, 0, 1))->take(2)->implode('');
-
-    $photo = function (string $slug): ?string {
-        return file_exists(public_path('themes/bmconnect/images/bmconnect/team/'.$slug.'.jpg'))
-            ? asset('themes/bmconnect/images/bmconnect/team/'.$slug.'.jpg')
-            : null;
-    };
-
-    $directors = [
-        ['role' => 'Director, Community Engagement', 'text' => 'Leading membership growth, partnerships, and community development initiatives.', 'icon' => 'fa-people-group'],
-        ['role' => 'Director, Programs & Mentorship', 'text' => 'Overseeing learning programs, mentorship initiatives, and leadership development.', 'icon' => 'fa-graduation-cap'],
-        ['role' => 'Director, Economic Development', 'text' => 'Driving entrepreneurship, career acceleration, investment education, and business development initiatives.', 'icon' => 'fa-chart-line'],
-        ['role' => 'Director, Communications & Marketing', 'text' => 'Leading brand strategy, communications, member engagement, and storytelling.', 'icon' => 'fa-bullhorn'],
+    $leaders = [
+        [
+            'slug' => 'lanre-fagbayi',
+            'photo' => 'lanre-fagbayi.jpg',
+            'name' => 'Lanre Fagbayi',
+            'role' => 'Founder & Executive Director',
+            'bio' => [
+                'Lanre Fagbayi founded Black Men Connect to create a global network where Black men can build meaningful relationships, access opportunities and grow together. His background spans technology, business transformation, cybersecurity and mentorship.',
+                'BMC brings that founding vision to life by connecting people across generations and creating pathways for personal, professional and economic growth.',
+            ],
+            'quote' => 'When Black men connect, entire families, businesses, and communities prosper.',
+        ],
+        [
+            'slug' => 'opeyemi-oguntomi',
+            'photo' => 'opeyemi-oguntomi.jpg',
+            'name' => 'Opeyemi Oguntomi, MBA',
+            'role' => 'Executive Director, Community Engagement',
+            'summary' => 'Guides membership outreach and engagement, develops community partnerships and supports initiatives shaped by member needs.',
+            'bio' => [
+                'Opeyemi Oguntomi, MBA, is a youth development, social services, and community development professional with over 15 years of nonprofit experience across Africa and internationally. He has contributed to impactful initiatives with organisations including SOS Children’s Villages Nigeria, CBN–Africa Leadership Forum, Johnson & Johnson Catapult Project, Greig Gender Challenge, and The Next Economy Program, supporting youth empowerment, entrepreneurship, child protection, gender equality, and community development across several African countries.',
+                'An Atlas Corps Fellow, Opeyemi holds an MBA, specialized training in business research and data analysis, and a diploma in Social Services and Community Work from New Brunswick Community College, Canada.',
+                'He currently serves as Community Program Lead at The Community Pulse Foundation Inc., Fredericton, where he contributes to initiatives that promote inclusion, community engagement, social well-being, and stronger community connections. His community involvement also includes membership in the Sunrise Rotary Club of Fredericton, and serving as a Board Member and Project Coordinator of Phebean NeuroDiversity Support, USA.',
+                'Opeyemi is passionate about inclusive leadership, strategic partnerships, relationship-building, youth empowerment, and creating meaningful opportunities for individuals and communities to connect, participate, and thrive.',
+            ],
+        ],
+        [
+            'slug' => 'dayo-fadayomi',
+            'photo' => 'dayo-fadayomi.png',
+            'name' => 'Dayo Fadayomi',
+            'role' => 'Director, Programs & Mentorship',
+            'summary' => 'Guides program design, mentor engagement, and leadership development.',
+            'bio' => [
+                'Dayo Fadayomi occupies the Director, Programs and Mentorship role. His background spans consulting, technology and transformation, program governance and banking services. He is passionate about impacting lives, improving processes, and creating meaningful value for others.',
+                'At BMC, he guides program design, mentor engagement, and leadership development while coordinating delivery priorities and gathering participant feedback to foster personal and professional growth.',
+            ],
+        ],
     ];
 
+    $initials = fn (string $name): string => collect(explode(' ', $name))->map(fn (string $part) => mb_substr($part, 0, 1))->take(2)->implode('');
+
+    $photoUrl = fn (string $file): ?string => file_exists(public_path('themes/bmconnect/images/bmconnect/leadership/'.$file))
+        ? asset('themes/bmconnect/images/bmconnect/leadership/'.$file)
+        : null;
+
     $board = ['Corporate Leadership', 'Entrepreneurship', 'Finance', 'Education', 'Law', 'Public Service', 'Technology', 'Healthcare', 'Community Development'];
-    $founderPhoto = $photo('lanre-fagbayi');
 @endphp
 
 <x-bmconnect.layout title="Our Team" description="Black Men Connect is led by a passionate team of professionals, entrepreneurs, community advocates, and mentors.">
@@ -30,38 +58,37 @@
                 </div>
             </div>
 
-            <div class="row align-items-center">
-                <div class="col-lg-4 col-md-6 mb-4 mb-lg-0">
-                    <div class="bm-portrait wow fadeInUp">
-                        @if ($founderPhoto)
-                            <img src="{{ $founderPhoto }}" alt="Lanre Fagbayi">
-                        @else
-                            <span aria-hidden="true">{{ $initials('Lanre Fagbayi') }}</span>
-                        @endif
+            @foreach ($leaders as $leader)
+                @php($photo = $photoUrl($leader['photo']))
+                <div id="{{ $leader['slug'] }}" @class(['row align-items-center', 'mt-5 pt-lg-4' => ! $loop->first])>
+                    <div @class(['col-lg-4 col-md-6 mb-4 mb-lg-0', 'order-lg-2' => $loop->even])>
+                        <div class="bm-portrait wow fadeInUp">
+                            @if ($photo)
+                                <img src="{{ $photo }}" alt="{{ $leader['name'] }}">
+                            @else
+                                <span aria-hidden="true">{{ $initials($leader['name']) }}</span>
+                            @endif
+                        </div>
                     </div>
-                </div>
-                <div class="col-lg-8">
-                    <div class="about-us-content">
-                        <span class="bm-row-label wow fadeInUp">Founder &amp; Executive Director</span>
-                        <x-bmconnect.section-title title="Lanre Fagbayi">Lanre founded Black Men Connect with a vision of creating a global network where Black men can build meaningful relationships, access opportunity, and grow together. With extensive leadership experience spanning technology, business transformation, cybersecurity, and mentorship, Lanre is passionate about empowering men to achieve personal, professional, and economic success.</x-bmconnect.section-title>
-                        <div class="bm-quote wow fadeInUp">
-                            <p>&ldquo;When Black men connect, entire families, businesses, and communities prosper.&rdquo;</p>
+                    <div @class(['col-lg-8', 'order-lg-1' => $loop->even])>
+                        <div class="about-us-content">
+                            <span class="bm-row-label wow fadeInUp">{{ $leader['role'] }}</span>
+                            <x-bmconnect.section-title :title="$leader['name']" />
+                            @isset($leader['summary'])
+                                <p class="bm-lead wow fadeInUp"><strong>{{ $leader['summary'] }}</strong></p>
+                            @endisset
+                            @foreach ($leader['bio'] as $paragraph)
+                                <p class="wow fadeInUp">{{ $paragraph }}</p>
+                            @endforeach
+                            @isset($leader['quote'])
+                                <div class="bm-quote wow fadeInUp">
+                                    <p>&ldquo;{{ $leader['quote'] }}&rdquo;</p>
+                                </div>
+                            @endisset
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="row mt-5 justify-content-center">
-                @foreach ($directors as $director)
-                    <div class="col-xl-3 col-md-6">
-                        <div class="bm-card wow fadeInUp" data-wow-delay="{{ $loop->index * 0.15 }}s">
-                            <div class="bm-card-icon"><i class="fa-solid {{ $director['icon'] }}" aria-hidden="true"></i></div>
-                            <h3>{{ $director['role'] }}</h3>
-                            <p>{{ $director['text'] }}</p>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
+            @endforeach
         </div>
     </div>
 
