@@ -289,7 +289,7 @@
     border: 2px solid var(--theme);
     border-top: 0;
     border-radius: 0 0 12px 12px;
-    box-shadow: 0 24px 36px rgba(2, 36, 35, 0.18);
+    box-shadow: 0 24px 36px rgba(30, 31, 75, 0.18);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-8px);
@@ -427,4 +427,16 @@
 .cs-program-panel .pricing-theme-btn i {
     top: 50%;
     margin-top: -23px;
+}
+
+/* Leadership portraits: supplied photos vary in shape, so crop them to one frame. */
+.team-details-image {
+    max-width: 420px;
+}
+
+.team-details-image img {
+    display: block;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center top;
 }
